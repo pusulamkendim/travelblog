@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# original photos in root (copies are in public/images)
+/travel*.jpg
+/travel*.JPG
+/travel*.HEIC
+/travel*.MOV
+/logo.jpg
+
+# wrangler
+.wrangler/
+
+# lottie (unused)
+/public/lottie/

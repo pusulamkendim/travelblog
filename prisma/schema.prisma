@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model TravelPlace {
+  id            String   @id
+  city          String
+  countryTr     String
+  countryEn     String
+  lat           Float
+  lng           Float
+  date          String
+  descriptionTr String
+  descriptionEn String
+  tags          String[]
+  image         String?
+
+  // Blog
+  blogTitleTr    String?
+  blogTitleEn    String?
+  blogExcerptTr  String?
+  blogExcerptEn  String?
+  blogContentTr  String?
+  blogContentEn  String?
+  blogCoverImage String?
+
+  // Country Info
+  visaTr     String?
+  visaEn     String?
+  currency   String?
+  language   String?
+  bestTimeTr String?
+  bestTimeEn String?
+  tipTr      String?
+  tipEn      String?
+
+  // Music
+  spotifyPlaylist String?
+
+  // Relations
+  mustVisit   MustVisitPlace[]
+  whereToStay WhereToStayPlace[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MustVisitPlace {
+  id            String @id @default(cuid())
+  name          String
+  descriptionTr String
+  descriptionEn String
+  googleMapsUrl String
+  travelPlaceId String
+  travelPlace   TravelPlace @relation(fields: [travelPlaceId], references: [id], onDelete: Cascade)
+}
+
+model WhereToStayPlace {
+  id            String @id @default(cuid())
+  name          String
+  descriptionTr String
+  descriptionEn String
+  googleMapsUrl String
+  travelPlaceId String
+  travelPlace   TravelPlace @relation(fields: [travelPlaceId], references: [id], onDelete: Cascade)
+}

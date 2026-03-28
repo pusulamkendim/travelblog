@@ -1,26 +1,274 @@
+@import "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap";
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F0F9FF;
+  --foreground: #0C4A6E;
+  --card: #ffffff;
+  --card-border: #bae6fd;
+  --muted: #64748b;
+  --accent: #0EA5E9;
+  --accent-hover: #0284C7;
+  --accent-light: #e0f2fe;
+  --cta: #F97316;
+  --cta-hover: #EA580C;
+  --secondary: #38BDF8;
+}
+
+.dark {
+  --background: #0C1929;
+  --foreground: #e0f2fe;
+  --card: #132F4C;
+  --card-border: #1e4060;
+  --muted: #94a3b8;
+  --accent: #38BDF8;
+  --accent-hover: #7DD3FC;
+  --accent-light: #1e3a5f;
+  --cta: #FB923C;
+  --cta-hover: #FDBA74;
+  --secondary: #7DD3FC;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-secondary: var(--secondary);
+  --font-heading: "Bodoni Moda", "Georgia", serif;
+  --font-body: "Jost", system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Jost", system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Bodoni Moda", Georgia, serif;
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--background) !important;
+  font-family: "Jost", system-ui, sans-serif !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  border-color: var(--card-border) !important;
+}
+
+.leaflet-control-attribution {
+  background: var(--card) !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+}
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marker-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F97316;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #F97316, 0 2px 10px rgba(249, 115, 22, 0.4);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.marker-dot:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 2px #F97316, 0 0 20px rgba(249, 115, 22, 0.5);
+}
+
+.marker-dot.active {
+  transform: scale(1.6);
+  background: #EA580C;
+  box-shadow: 0 0 0 3px #EA580C, 0 0 24px rgba(249, 115, 22, 0.6);
+}
+
+/* MapPreview cartoonish markers */
+.marker-dot-preview {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F97316;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #F97316, 0 2px 8px rgba(249, 115, 22, 0.5);
+  z-index: 2;
+}
+
+.marker-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid #F97316;
+  background: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
+
+/* City name labels — hidden by default, shown via class or hover */
+.marker-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  font-family: "Jost", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c2d12;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2px 8px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.marker-label--visible {
+  opacity: 1;
+}
+
+.custom-marker:hover .marker-label {
+  opacity: 1;
+}
+
+.dark .marker-label {
+  color: #fdba74;
+  background: rgba(19, 47, 76, 0.9);
+}
+
+/* Flying plane */
+.plane-icon {
+  z-index: 1000 !important;
+  overflow: visible !important;
+}
+
+.plane-wrapper {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s linear;
+}
+
+.plane-wrapper svg {
+  filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.6));
+  animation: plane-bob 1.2s ease-in-out infinite;
+}
+
+.plane-trail {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(249, 115, 22, 0.5);
+  box-shadow:
+    0 0 8px 4px rgba(249, 115, 22, 0.25),
+    0 0 20px 8px rgba(249, 115, 22, 0.1);
+  animation: trail-glow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes plane-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes trail-glow {
+  0% { opacity: 0.4; transform: scale(1); }
+  100% { opacity: 0.8; transform: scale(1.8); }
+}
+
+
+/* Smooth scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 2px;
+}
+
+/* Floating photo animations */
+@keyframes float-photo-1 {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes float-photo-2 {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(-7deg); }
+}
+
+@keyframes float-photo-3 {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+@keyframes float-photo-4 {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-5deg); }
+}
+
+/* Mascot wave animation */
+@keyframes wave-hand {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Prose styling for blog content */
+.prose p {
+  margin-bottom: 1.25em;
+  line-height: 1.85;
 }
