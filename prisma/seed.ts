@@ -81,7 +81,7 @@ async function main() {
     await prisma.travelPlace.upsert({
       where: { id: place.id },
       update: { ...data, mustVisit: data.mustVisit, whereToStay: data.whereToStay },
-      create: { id: place.id, ...data },
+      create: { ...data, id: place.id },
     });
 
     console.log(`  Seeded: ${place.city}`);
